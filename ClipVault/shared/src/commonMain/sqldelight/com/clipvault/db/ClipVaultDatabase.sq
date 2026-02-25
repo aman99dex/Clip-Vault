@@ -1,0 +1,24 @@
+-- Video Records Table
+CREATE TABLE video_records (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    file_path TEXT NOT NULL,
+    duration_seconds INTEGER NOT NULL,
+    created_at INTEGER NOT NULL
+);
+
+-- Get all videos ordered by newest first
+selectAll:
+SELECT * FROM video_records ORDER BY created_at DESC;
+
+-- Insert a new video record
+insertVideo:
+INSERT INTO video_records (file_path, duration_seconds, created_at)
+VALUES (?, ?, ?);
+
+-- Delete a video by ID
+deleteById:
+DELETE FROM video_records WHERE id = ?;
+
+-- Get video by ID
+selectById:
+SELECT * FROM video_records WHERE id = ?;
